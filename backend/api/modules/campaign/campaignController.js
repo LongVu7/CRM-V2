@@ -129,15 +129,10 @@ const getRecipientCandidates = async (req, res) => {
 const sendActivity = async (req, res) => {
   try {
     const activityId = Number(req.params.activityId);
-    res.status(202).json({
-      message: 'Email are sending to recipients',
-      activityId
-    });
-
-    setImmediate(() => {
-      campaignService.sendEmailActivity(activityId).catch(err => {
-        console.error(`Sending email failed for activity ${activityId}:`, err);
-      });
+    const result = await campaignService.sendEmailActivity(activityId);
+    res.json({
+      message: `Emails processed. Sent: ${result.sentCount}, Failed: ${result.failedCount}`,
+      ...result
     });
   } catch (error) {
     res.status(500).json({ error: error.message || 'Error sending activity' });

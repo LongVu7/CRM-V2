@@ -29,7 +29,7 @@ const activitySchema = z.object({
   subject: z.string().max(255).optional().nullable(),
   content: z.string().optional().nullable(),
   templateId: z.number().int().optional().nullable(),
-  status: z.enum(['draft', 'scheduled', 'sent', 'failed']).optional().default('draft'),
+  status: z.enum(['draft', 'scheduled', 'sending', 'sent', 'failed']).optional().default('draft'),
   scheduledAt: z.coerce.date().optional().nullable(),
 });
 

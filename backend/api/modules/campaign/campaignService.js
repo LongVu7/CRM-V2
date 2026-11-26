@@ -237,23 +237,32 @@ const sendEmailActivity = async (activityId) => {
           subject: activity.subject || activity.name,
           html
         });
-
-        await prisma.campaignRecipient.update({
-          where: { id: recipient.id },
-          data: { status: 'sent' }
-        });
         sentCount++;
+
+        try {
+          await prisma.campaignRecipient.update({
+            where: { id: recipient.id },
+            data: { status: 'sent' }
+          });
+        } catch (dbErr) {
+          console.error(`Failed to update recipient ${recipient.id} status to sent:`, dbErr.message);
+        }
       } catch (err) {
-        await prisma.campaignRecipient.update({
-          where: { id: recipient.id },
-          data: { status: 'failed' }
-        });
+        console.error(`Failed to send email to ${recipient.email}:`, err.message);
         failedCount++;
+        try {
+          await prisma.campaignRecipient.update({
+            where: { id: recipient.id },
+            data: { status: 'failed' }
+          });
+        } catch (dbErr) {
+          console.error(`Failed to update recipient ${recipient.id} status to failed:`, dbErr.message);
+        }
       }
     }
 
     // Update activity status
-    const newStatus = failedCount === emailRecipients.length ? 'failed' : 'sent';
+    const newStatus = sentCount > 0 ? 'sent' : 'failed';
     await prisma.campaignActivity.update({
       where: { id: Number(activityId) },
       data: { status: newStatus, updatedAt: new Date() }
@@ -261,6 +270,7 @@ const sendEmailActivity = async (activityId) => {
 
     return { sentCount, failedCount, total: emailRecipients.length };
   } catch (error) {
+    console.error(`sendEmailActivity error for activity ${activityId}:`, error);
     await prisma.campaignActivity.update({
       where: { id: Number(activityId) },
       data: { status: 'failed', updatedAt: new Date() }

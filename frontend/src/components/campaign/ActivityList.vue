@@ -69,6 +69,7 @@ const getStatusSeverity = (status) => {
     switch (status) {
         case 'draft': return 'secondary'
         case 'scheduled': return 'warning'
+        case 'sending': return 'info'
         case 'sent': return 'success'
         case 'failed': return 'danger'
         default: return 'secondary'
