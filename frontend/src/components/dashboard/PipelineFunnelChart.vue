@@ -21,6 +21,7 @@
 import { computed } from 'vue'
 import VueApexCharts from 'vue3-apexcharts/core'
 import 'apexcharts/bar'
+import 'apexcharts/features/legend'
 import { calcRate } from '@/utils/reportUtils'
 
 const STAGES = [
@@ -53,8 +54,7 @@ const series = computed(() => [
     name: 'Leads',
     data: stages.value.map(s => ({
       x: s.label,
-      y: s.count,
-      fillColor: s.color
+      y: s.count
     }))
   }
 ])
@@ -64,7 +64,7 @@ const formatMetric = (_val, opt) => {
   return stage ? `${stage.count.toLocaleString()} (${stage.percentage}%)` : ''
 }
 
-const chartOptions = {
+const chartOptions = computed(() => ({
   chart: {
     toolbar: { show: false },
     background: 'transparent'
@@ -73,6 +73,7 @@ const chartOptions = {
     bar: {
       borderRadius: 0,
       horizontal: true,
+      distributed: true,
       barHeight: '94%',
       isFunnel: true
     },
@@ -80,7 +81,7 @@ const chartOptions = {
       shape: 'trapezoid'
     }
   },
-  colors: [({ dataPointIndex }) => stages.value[dataPointIndex]?.color],
+  colors: stages.value.map(s => s.color),
   dataLabels: {
     enabled: true,
     formatter: (_val, opt) => {
@@ -93,8 +94,11 @@ const chartOptions = {
   tooltip: {
     y: { formatter: formatMetric }
   },
-  legend: { show: false }
-}
+  legend: {
+    show: true,
+    position: 'bottom'
+  }
+}))
 </script>
 
 <style scoped>
