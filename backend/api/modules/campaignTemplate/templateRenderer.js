@@ -16,8 +16,6 @@ const getAvailableVariables = () => {
 
 /**
  * Validates the content string to ensure no unknown {{variables}} are used.
- * @param {string} content - The template HTML or text
- * @throws {Error} if an unknown variable is found.
  */
 const validateContent = (content) => {
   if (!content) return;

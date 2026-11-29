@@ -85,7 +85,7 @@ const navigationItems = [
   { label: 'Leads',  icon: 'pi pi-ticket',         to: '/leads',  permission: 'lead.read' },
   { label: 'Leads Distribution', icon: 'pi pi-share-alt', to: '/leads/distribution', permission: 'lead.distribute' },
   { label: 'Dashboard',  icon: 'pi pi-chart-bar',       to: '/dashboard',  permission: 'report.read' },
-  { label: 'Students',   icon: 'pi pi-graduation-cap', to: '/students',   permission: 'student.read' },
+  // { label: 'Students',   icon: 'pi pi-graduation-cap', to: '/students',   permission: 'student.read' },
   { label: 'Call History', icon: 'pi pi-phone',         to: '/calls',      permission: 'call.read' },
   { label: 'Schools',    icon: 'pi pi-building',        to: '/schools',    permission: 'school.read' },
   { label: 'Campaigns',  icon: 'pi pi-send',            to: '/campaigns',  permission: 'campaign.read' },

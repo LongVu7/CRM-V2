@@ -164,7 +164,7 @@ const validateLeadRows = async (rawData) => {
 
   const existingMobileNumbers = new Set(existingLeads.map(l => l.mobile));
 
-  // Build O(1) lookup tables
+  // Build lookup tables
   const oldProvinceMap = new Map();
   for (const p of oldProvinces) {
     oldProvinceMap.set(p.name.trim().toLowerCase(), p.id);

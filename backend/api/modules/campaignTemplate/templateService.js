@@ -1,4 +1,5 @@
 const prisma = require('../../../config/db');
+const { buildPaginationMeta } = require('../../utils/pagination');
 
 // ─── CRUD for Campaign Templates ───
 
@@ -55,7 +56,6 @@ const deleteTemplate = async (id) => {
   }
 };
 
-const { buildPaginationMeta } = require('../../utils/pagination');
 
 const listTemplates = async ({ page, limit, skip, search, channel, status }) => {
   const where = {};
