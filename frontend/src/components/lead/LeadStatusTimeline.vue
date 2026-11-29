@@ -27,7 +27,7 @@ const loadHistory = async () => {
   try {
     historyItems.value = await fetchLeadStatusHistory(props.leadId)
   } catch (err) {
-    error.value = err.message || 'Không thể tải lịch sử trạng thái'
+    error.value = err.message || 'Failed to load status history'
     historyItems.value = []
   } finally {
     loading.value = false
@@ -47,7 +47,7 @@ onMounted(() => {
   <div class="lead-timeline-container">
     <div v-if="loading" class="timeline-loading">
       <i class="pi pi-spin pi-spinner text-xl text-primary"></i>
-      <span class="ml-2 text-sm text-500">Đang tải lịch sử trạng thái...</span>
+      <span class="ml-2 text-sm text-500">Loading status history...</span>
     </div>
 
     <div v-else-if="error" class="timeline-error p-3 bg-red-50 border-round text-red-700 text-sm">
@@ -57,7 +57,7 @@ onMounted(() => {
 
     <div v-else-if="historyItems.length === 0" class="timeline-empty p-4 text-center text-500">
       <i class="pi pi-history text-3xl mb-2 text-300"></i>
-      <p class="m-0 text-sm">Chưa có lịch sử chuyển đổi trạng thái nào được ghi nhận.</p>
+      <p class="m-0 text-sm">No status transition history recorded yet.</p>
     </div>
 
     <div v-else class="timeline-content">
@@ -88,7 +88,7 @@ onMounted(() => {
                   →
                 </span>
                 <span v-else class="text-xs font-semibold text-500 uppercase mr-1">
-                  Trạng thái ban đầu:
+                  Initial Status:
                 </span>
                 <Tag 
                   :value="slotProps.item.newStatus?.label || slotProps.item.newStatus?.name"
@@ -108,7 +108,7 @@ onMounted(() => {
               </span>
               <span v-else class="flex align-items-center gap-1 text-400">
                 <i class="pi pi-cog text-xs"></i>
-                <span>Hệ thống / Ban đầu</span>
+                <span>System / Initial</span>
               </span>
 
               <span v-if="slotProps.item.team" class="flex align-items-center gap-1 text-500">

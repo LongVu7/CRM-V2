@@ -10,6 +10,11 @@ import {
   formatEventNames,
   getCompensationLabel
 } from '@/utils/leadLabels'
+import {
+  getClassLabel,
+  getGpaLabel,
+  getGenderLabel
+} from '@/utils/studentLabels'
 
 const props = defineProps({
   visible: { type: Boolean, default: false },
@@ -121,32 +126,32 @@ watch(
         <h3 class="section-title"><i class="pi pi-comments"></i> Interaction Information</h3>
         <div class="field-grid">
           <div class="field-item">
-            <span class="field-label">Ngày tạo</span>
+            <span class="field-label">Created Date</span>
             <span class="field-value">{{ formatDate(leadData.createDate) }}</span>
           </div>
           <div class="field-item">
-            <span class="field-label">Ngày tương tác</span>
+            <span class="field-label">Interaction Date</span>
             <span class="field-value">{{ formatDate(leadData.interactionAt) }}</span>
           </div>
           <div class="field-item">
-            <span class="field-label">Số lần gọi</span>
-            <span class="field-value">{{ leadData.callCount != null ? `${leadData.callCount} lần` : '—' }}</span>
+            <span class="field-label">Call Count</span>
+            <span class="field-value">{{ leadData.callCount != null ? `${leadData.callCount} time(s)` : '—' }}</span>
           </div>
           <div class="field-item">
-            <span class="field-label">Tên sự kiện tham gia</span>
+            <span class="field-label">Event Names</span>
             <span class="field-value">{{ formatEventNames(leadData.eventNames) }}</span>
           </div>
           <div class="field-item">
-            <span class="field-label">Báo bù</span>
+            <span class="field-label">Compensation Status</span>
             <span class="field-value">{{ getCompensationLabel(leadData.compensationStatus) }}</span>
           </div>
           <div class="field-item">
-            <span class="field-label">File ghi âm cuộc gọi</span>
+            <span class="field-label">Call Recording File</span>
             <span class="field-value field-value--muted">{{ leadData.recordFile || '—' }}</span>
           </div>
         </div>
         <div v-if="leadData.callLog" class="field-item" style="margin-top: 1rem">
-          <span class="field-label">Lịch sử cuộc gọi</span>
+          <span class="field-label">Call Log</span>
           <p class="description-text">{{ leadData.callLog }}</p>
         </div>
       </div>
@@ -170,7 +175,7 @@ watch(
             <div class="entity-avatar"><i class="pi pi-user"></i></div>
             <div class="entity-details">
               <h4 class="entity-name">{{ leadData.fullName || leadData.student?.fullName || '—' }}</h4>
-              <p class="entity-meta">{{ leadData.mobile || leadData.student?.mobile || 'No phone' }} | {{ leadData.email || leadData.student?.email || 'No email' }} | {{ leadData.gender || leadData.student?.gender || '—' }}</p>
+              <p class="entity-meta">{{ leadData.mobile || leadData.student?.mobile || 'No phone' }} | {{ leadData.email || leadData.student?.email || 'No email' }} | {{ getGenderLabel(leadData.gender || leadData.student?.gender) }}</p>
             </div>
           </div>
           <div class="field-grid field-grid--three-col">
@@ -184,7 +189,7 @@ watch(
             </div>
             <div class="field-item">
               <span class="field-label">Class</span>
-              <span class="field-value">{{ leadData.class || leadData.student?.education?.class || '—' }}</span>
+              <span class="field-value">{{ getClassLabel(leadData.class || leadData.student?.education?.class) }}</span>
             </div>
             <div class="field-item">
               <span class="field-label">Interested Major</span>
@@ -196,7 +201,7 @@ watch(
             </div>
             <div class="field-item">
               <span class="field-label">GPA</span>
-              <span class="field-value">{{ leadData.gpa || leadData.student?.specializedRegister?.gpa || '—' }}</span>
+              <span class="field-value">{{ getGpaLabel(leadData.gpa || leadData.student?.specializedRegister?.gpa) }}</span>
             </div>
           </div>
         </div>

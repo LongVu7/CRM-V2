@@ -33,7 +33,7 @@ const login = (req, res, next) => {
       httpOnly: true,
       secure: process.env.NODE_ENV === 'production',
       sameSite: 'none',
-      maxAge: 60 * 60 * 1000 // 45 minutes
+      maxAge: 6000 * 60 * 1000 
     });
 
     const effectivePermissions = getEffectivePermissions(account);

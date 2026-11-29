@@ -296,7 +296,7 @@
 
         <Column v-if="isColVisible('gender')" header="Gender" style="min-width: 100px">
           <template #body="{ data }">
-            <span v-if="data.student?.gender || data.gender">{{ data.student?.gender || data.gender }}</span>
+            <span v-if="data.student?.gender || data.gender">{{ getGenderLabel(data.student?.gender || data.gender) }}</span>
             <span v-else class="null-text">—</span>
           </template>
         </Column>
@@ -584,6 +584,7 @@ import { useSchoolOptions } from '@/composables/useSchoolOptions'
 import { exportLeads, syncGoogleSheets } from '@/services/leadService'
 import { canPerform } from '@/services/ability'
 import { getStatusLevel, getStatusTagSeverity, getSourceLevel } from '@/utils/leadLabels'
+import { getGenderLabel } from '@/utils/studentLabels'
 import { formatCompactDate, formatCompactTime, formatDate } from '@/utils/dateUtils'
 
 const router = useRouter()

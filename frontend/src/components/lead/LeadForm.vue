@@ -275,7 +275,7 @@ import { eventOptions, compensationOptions, priorityOptions } from '@/constants/
 import { isValidEmail, isValidMobile } from '@/utils/validationUtils'
 
 const callCountOptions = Array.from({ length: 10 }, (_, i) => ({
-  label: `${i + 1} lần`,
+  label: `${i + 1} time(s)`,
   value: i + 1
 }))
 

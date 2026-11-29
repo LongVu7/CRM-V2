@@ -73,6 +73,7 @@ export const STATUS_SEVERITY_BY_NAME = {
   scheduled_callback: 'info',
   scheduled_application: 'info',
   payment_scheduled: 'info',
+  scheduled_payment: 'info',
   application_scheduled: 'info',
 
   // Warn
@@ -91,7 +92,8 @@ export const STATUS_SEVERITY_BY_NAME = {
   unreachable: 'danger',
   not_interacted: 'danger',
   cancelled: 'danger',
-  cancelled_not_interested: 'danger'
+  cancelled_not_interested: 'danger',
+  invalid_target: 'danger'
 }
 
 /**
@@ -100,11 +102,13 @@ export const STATUS_SEVERITY_BY_NAME = {
 export const getStatusSeverity = (statusOrLabel) => {
   if (!statusOrLabel || statusOrLabel === '—') return 'secondary'
 
-  if (typeof statusOrLabel === 'object') {
-    const name = (statusOrLabel.name || '').toLowerCase()
-    if (STATUS_SEVERITY_BY_NAME[name]) {
-      return STATUS_SEVERITY_BY_NAME[name]
-    }
+  const rawKey = (typeof statusOrLabel === 'object' ? (statusOrLabel.name || statusOrLabel.label || '') : String(statusOrLabel))
+    .toLowerCase()
+    .trim()
+    .replace(/[^a-z0-9]+/g, '_')
+    .replace(/^_|_$/g, '')
+  if (STATUS_SEVERITY_BY_NAME[rawKey]) {
+    return STATUS_SEVERITY_BY_NAME[rawKey]
   }
 
   const name = typeof statusOrLabel === 'object' ? (statusOrLabel.name || '') : ''

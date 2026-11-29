@@ -2,11 +2,9 @@ import { createI18n } from 'vue-i18n'
 import vi from './locales/vi'
 import en from './locales/en'
 
-const savedLocale = localStorage.getItem('app_locale') || 'en'
-
 export const i18n = createI18n({
   legacy: false,
-  locale: savedLocale,
+  locale: 'en',
   fallbackLocale: 'en',
   messages: {
     vi,
@@ -16,7 +14,7 @@ export const i18n = createI18n({
 
 /**
  * Translate an enum value safely.
- * Usage: tEnum('studentClass', 'GRADE_11') => 'Lớp 11'
+ * Usage: tEnum('studentClass', 'GRADE_11') => 'Grade 11'
  */
 export const tEnum = (category, value, defaultVal) => {
   if (value === undefined || value === null || value === '') {
