@@ -17,6 +17,7 @@
     "@casl/ability": "^7.0.1",
     "@casl/vue": "^3.0.1",
     "@primeuix/themes": "^2.0.3",
+    "apexcharts": "^8.9.2",
     "axios": "^1.16.1",
     "chart.js": "^4.5.1",
     "dompurify": "^3.4.18",
@@ -29,7 +30,8 @@
     "vue": "^3.5.32",
     "vue-chartjs": "^5.3.4",
     "vue-i18n": "^11.4.16",
-    "vue-router": "^5.0.4"
+    "vue-router": "^5.0.4",
+    "vue3-apexcharts": "^1.11.3"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

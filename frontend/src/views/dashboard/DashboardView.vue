@@ -25,6 +25,8 @@
         <TimelineChart :timeline="data.timeline" />
       </div>
 
+      <PipelineFunnelChart :pipelineFunnel="data.pipelineFunnel" class="mt-4" />
+
       <!-- Charts Section -->
       <div class="charts-grid mt-4">
         <MajorChart :byMajor="data.byMajor" />
@@ -51,6 +53,7 @@ import DashboardFilters from '@/components/dashboard/DashboardFilters.vue'
 import DashboardSummary from '@/components/dashboard/DashboardSummary.vue'
 import TimelineChart from '@/components/dashboard/TimelineChart.vue'
 import MajorChart from '@/components/dashboard/MajorChart.vue'
+import PipelineFunnelChart from '@/components/dashboard/PipelineFunnelChart.vue'
 import MajorPerformanceTable from '@/components/dashboard/MajorPerformanceTable.vue'
 import RegionChart from '@/components/dashboard/RegionChart.vue'
 import RegionPerformanceTable from '@/components/dashboard/RegionPerformanceTable.vue'

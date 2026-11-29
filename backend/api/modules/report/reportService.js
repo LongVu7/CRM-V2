@@ -278,9 +278,16 @@ async function getDashboard(query, user) {
   const { chartData: byRegion, performanceData: regionPerformance } = buildRegionReports(regionCountsRaw);
   const { bySource, sourcePerformance } = buildSourceReports(sourceCountsRaw);
   const timeline = buildTimelineReport(timelineRaw, from, to);
+  const pipelineFunnel = {
+    wrongNumber: summaryRaw.pipelineWrongNumber || 0,
+    notInteracted: summaryRaw.pipelineNotInteracted || 0,
+    pending: summaryRaw.pipelinePending || 0,
+    interacted: summaryRaw.pipelineInteracted || 0
+  };
 
   return {
     summary,
+    pipelineFunnel,
     statusByAccount,
     ratesByAccount,
     statusByAdvisor: statusByAccount,

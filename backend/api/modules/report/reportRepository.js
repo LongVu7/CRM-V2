@@ -132,7 +132,31 @@ const getSummaryCounts = async (scope, { fromInstant, toExclusiveInstant }, filt
           AND fi.first_processed_at < ${toExclusiveInstant}::timestamptz
           AND fi.nb_at IS NOT NULL
           AND fi.nb_at < ${toExclusiveInstant}::timestamptz
-      )::int AS nb
+      )::int AS nb,
+
+      COUNT(DISTINCT fi.id) FILTER (
+        WHERE fi.created_at >= ${fromInstant}::timestamptz 
+          AND fi.created_at < ${toExclusiveInstant}::timestamptz
+          AND fi.interaction_status = 'wrong_number'
+      )::int AS "pipelineWrongNumber",
+
+      COUNT(DISTINCT fi.id) FILTER (
+        WHERE fi.created_at >= ${fromInstant}::timestamptz 
+          AND fi.created_at < ${toExclusiveInstant}::timestamptz
+          AND fi.interaction_status = 'not_interacted'
+      )::int AS "pipelineNotInteracted",
+
+      COUNT(DISTINCT fi.id) FILTER (
+        WHERE fi.created_at >= ${fromInstant}::timestamptz 
+          AND fi.created_at < ${toExclusiveInstant}::timestamptz
+          AND fi.interaction_status = 'pending'
+      )::int AS "pipelinePending",
+
+      COUNT(DISTINCT fi.id) FILTER (
+        WHERE fi.created_at >= ${fromInstant}::timestamptz 
+          AND fi.created_at < ${toExclusiveInstant}::timestamptz
+          AND fi.interaction_status = 'interacted'
+      )::int AS "pipelineInteracted"
     FROM FilteredLead fi;
   `;
   return res[0] || { total: 0, processed: 0, interacted: 0, nb: 0 };
