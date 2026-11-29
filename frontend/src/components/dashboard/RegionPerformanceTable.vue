@@ -1,25 +1,25 @@
 <template>
   <div class="chart-container bg-white dark:bg-gray-800 border rounded shadow-sm p-4 col-span-1 md:col-span-2">
-    <h3 class="text-lg font-semibold mb-4">Thống kê tình trạng theo Tỉnh/TP</h3>
+    <h3 class="text-lg font-semibold mb-4">Performance by Region</h3>
     <DataTable :value="regionPerformance" dataKey="regionGroup" responsiveLayout="scroll">
-      <Column field="regionGroup" header="Tỉnh" class="font-semibold">
+      <Column field="regionGroup" header="Region" class="font-semibold">
         <template #body="{ data }">
           {{ tEnum('provinceGroup', data.regionGroup) }}
         </template>
       </Column>
       <Column field="totalProcessed">
         <template #header>
-          <span v-tooltip.top="'Tổng data - Tổng data xử lý'">Tổng data</span>
+          <span v-tooltip.top="'Total Processed Leads'">Processed</span>
         </template>
       </Column>
       <Column field="interacted">
         <template #header>
-          <span v-tooltip.top="'Tương tác - Tương tác được'">Tương tác</span>
+          <span v-tooltip.top="'Interacted Leads'">Interacted</span>
         </template>
       </Column>
       <Column>
         <template #header>
-          <span v-tooltip.top="'% TT - % tương tác được / Tổng data xử lý'">% TT</span>
+          <span v-tooltip.top="'% Interacted / Total Processed'">% Interacted</span>
         </template>
         <template #body="{ data }">
           <span>{{ data.interactionRate }}%</span>
@@ -27,12 +27,12 @@
       </Column>
       <Column field="nb">
         <template #header>
-          <span v-tooltip.top="'NB - Đã đóng phí (NB)'">NB</span>
+          <span v-tooltip.top="'NB - Payment Completed (NB)'">NB</span>
         </template>
       </Column>
       <Column>
         <template #header>
-          <span v-tooltip.top="'% NB - Tỷ lệ NB / Tương tác được'">% NB</span>
+          <span v-tooltip.top="'% NB - NB Rate / Interacted'">% NB</span>
         </template>
         <template #body="{ data }">
           <span>{{ data.nbRate }}%</span>
@@ -40,12 +40,12 @@
       </Column>
       <Column field="notInteracted">
         <template #header>
-          <span v-tooltip.top="'Chưa TT - Chưa tương tác được'">Chưa TT</span>
+          <span v-tooltip.top="'Not Interacted Leads'">Not Interacted</span>
         </template>
       </Column>
       <Column>
         <template #header>
-          <span v-tooltip.top="'% Chưa TT - % chưa tương tác được / Tổng data xử lý'">% Chưa TT</span>
+          <span v-tooltip.top="'% Not Interacted / Total Processed'">% Not Interacted</span>
         </template>
         <template #body="{ data }">
           <span>{{ data.notInteractedRate }}%</span>
@@ -53,7 +53,7 @@
       </Column>
       <Column>
         <template #header>
-          <span v-tooltip.top="'% SS - % Sai số'">% SS</span>
+          <span v-tooltip.top="'% WN - % Wrong Number'">% WN</span>
         </template>
         <template #body="{ data }">
           <span>{{ data.wrongNumberRate }}%</span>
@@ -61,7 +61,7 @@
       </Column>
       <Column>
         <template #header>
-          <span v-tooltip.top="'% KQT - % Không quan tâm'">% KQT</span>
+          <span v-tooltip.top="'% NI - % Not Interested'">% NI</span>
         </template>
         <template #body="{ data }">
           <span>{{ data.notInterestedRate }}%</span>
@@ -69,13 +69,13 @@
       </Column>
       <Column field="unprocessed">
         <template #header>
-          <span v-tooltip.top="'Chưa xử lý - Chưa xử lý'">Chưa xử lý</span>
+          <span v-tooltip.top="'Unprocessed Leads'">Unprocessed</span>
         </template>
       </Column>
 
       <ColumnGroup type="footer">
         <Row>
-          <Column footer="Tổng" class="font-bold" footerStyle="font-weight: bold" />
+          <Column footer="Total" class="font-bold" footerStyle="font-weight: bold" />
           <Column :footer="totals.totalProcessed" />
           <Column :footer="totals.interacted" />
           <Column :footer="totals.interactionRate + '%'" />

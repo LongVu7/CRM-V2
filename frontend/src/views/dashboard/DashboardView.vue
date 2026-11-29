@@ -27,15 +27,11 @@
 
       <!-- Charts Section -->
       <div class="charts-grid mt-4">
-        <!-- Thống kê tình trạng theo ngành -->
         <MajorChart :byMajor="data.byMajor" />
         <!-- <RegionChart :byRegion="data.byRegion" /> -->
         <AccountStatusChart :statusByAccount="data.statusByAccount || data.statusByAdvisor" />
-        <!-- Thống kê tình trạng xử lý data (Chart and Table) -->
         <AccountStatusTable :statusByAccount="data.statusByAccount || data.statusByAdvisor" />
-        <!-- Thống kê tình trạng theo Tỉnh/ TP -->
         <MajorPerformanceTable :majorPerformance="data.majorPerformance" />
-        <!-- Thống kê tình trạng theo Nguồn -->
         <SourceStatusTable :bySource="data.bySource" />
         <SourcePerformanceTable :sourcePerformance="data.sourcePerformance" />
         

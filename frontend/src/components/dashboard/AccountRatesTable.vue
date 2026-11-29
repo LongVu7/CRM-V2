@@ -1,21 +1,21 @@
 <template>
   <div class="chart-container bg-white dark:bg-gray-800 border rounded shadow-sm p-4 col-span-1 md:col-span-2">
-    <h3 class="text-lg font-semibold mb-4">Thống kê tỷ lệ xử lý data</h3>
+    <h3 class="text-lg font-semibold mb-4">Account Processing Rates</h3>
     <DataTable :value="rateList" dataKey="accountId" responsiveLayout="scroll" :paginator="true" :rows="10">
-      <Column field="accountName" header="Tài khoản" class="font-semibold"></Column>
+      <Column field="accountName" header="Account" class="font-semibold"></Column>
       <Column field="processed">
         <template #header>
-          <span v-tooltip.top="'Tổng data - Tổng data xử lý'">Tổng data</span>
+          <span v-tooltip.top="'Total Processed Leads'">Processed</span>
         </template>
       </Column>
       <Column field="interacted">
         <template #header>
-          <span v-tooltip.top="'Tương tác - Tương tác được'">Tương tác</span>
+          <span v-tooltip.top="'Interacted Leads'">Interacted</span>
         </template>
       </Column>
       <Column>
         <template #header>
-          <span v-tooltip.top="'% TT - % Tương tác được'">% TT</span>
+          <span v-tooltip.top="'% Interacted Leads'">% Interacted</span>
         </template>
         <template #body="{ data }">
           {{ data.interactionRate }}%
@@ -23,12 +23,12 @@
       </Column>
       <Column field="nb">
         <template #header>
-          <span v-tooltip.top="'NB - Đã đóng phí (NB)'">NB</span>
+          <span v-tooltip.top="'NB - Payment Completed (NB)'">NB</span>
         </template>
       </Column>
       <Column>
         <template #header>
-          <span v-tooltip.top="'% NB - Tỷ lệ NB'">% NB</span>
+          <span v-tooltip.top="'% NB - NB Rate'">% NB</span>
         </template>
         <template #body="{ data }">
           {{ data.nbRate }}%
@@ -36,7 +36,7 @@
       </Column>
       <Column>
         <template #header>
-          <span v-tooltip.top="'% KQT - % Không quan tâm'">% KQT</span>
+          <span v-tooltip.top="'% NI - % Not Interested'">% NI</span>
         </template>
         <template #body="{ data }">
           {{ data.notInterestedRate }}%
@@ -44,7 +44,7 @@
       </Column>
       <Column>
         <template #header>
-          <span v-tooltip.top="'% SS - % Sai số'">% SS</span>
+          <span v-tooltip.top="'% WN - % Wrong Number'">% WN</span>
         </template>
         <template #body="{ data }">
           {{ data.wrongNumberRate }}%

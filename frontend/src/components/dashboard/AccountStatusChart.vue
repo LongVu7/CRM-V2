@@ -1,6 +1,6 @@
 <template>
   <div class="chart-container bg-white dark:bg-gray-800 border rounded shadow-sm p-4 col-span-1 md:col-span-2">
-    <h3 class="text-lg font-semibold mb-4">2. Biểu đồ tình trạng xử lý data</h3>
+    <h3 class="text-lg font-semibold mb-4">Lead Processing Status by Account</h3>
 
     <div class="chart-wrapper">
       <Chart type="bar" :data="chartData" :options="chartOptions" class="h-full" />

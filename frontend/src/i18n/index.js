@@ -2,7 +2,7 @@ import { createI18n } from 'vue-i18n'
 import vi from './locales/vi'
 import en from './locales/en'
 
-const savedLocale = localStorage.getItem('app_locale') || 'vi'
+const savedLocale = localStorage.getItem('app_locale') || 'en'
 
 export const i18n = createI18n({
   legacy: false,

@@ -1,6 +1,6 @@
 <template>
   <div class="chart-container bg-white dark:bg-gray-800 border rounded shadow-sm p-4">
-    <h3 class="text-lg font-semibold mb-4">Thống kê lead theo ngành</h3>
+    <h3 class="text-lg font-semibold mb-4">Leads by Major</h3>
     <div class="chart-wrapper">
       <Chart type="doughnut" :data="chartData" :options="chartOptions" class="h-full" />
     </div>

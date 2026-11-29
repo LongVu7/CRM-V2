@@ -215,7 +215,7 @@ function buildSourceReports(sourceCountsRaw) {
     const detail = {
       sourceDetailId: row.sourceDetailId,
       sourceDetailKey: row.sourceDetailKey || 'unspecified',
-      sourceDetailLabel: row.sourceDetailLabel || (row.sourceDetailId ? row.sourceDetailKey : 'Khác (Không xác định)'),
+      sourceDetailLabel: row.sourceDetailLabel || (row.sourceDetailId ? row.sourceDetailKey : 'Other (Unspecified)'),
       totalProcessed: rowProcessed,
       unprocessed: row.unprocessed || 0
     };
